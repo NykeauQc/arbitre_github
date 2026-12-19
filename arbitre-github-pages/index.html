@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="Arbitre — gestion de match d'improvisation">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<title>Arbitre — Match d'improvisation</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#1b1f26;--panel2:#252b34;--line:#363e49;--muted:#aab3c0;--white:#f6f7f9;--accent:#e8b44f;--red:#d95858;--blue:#4d8bd8;--green:#55b987;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:13px 16px;background:var(--panel2);color:var(--white);font-weight:700;cursor:pointer;min-height:46px}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#171717}.danger{background:#743b40}.good{background:#246448}.ghost{border:1px solid var(--line);background:transparent}.small{padding:8px 11px;min-height:36px;font-size:.9rem}.app-header{position:sticky;top:0;z-index:5;background:#111318ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;letter-spacing:.08em}.scorebar{display:flex;align-items:center;gap:9px;font-size:1.15rem;font-weight:900}.score{padding:5px 10px;border-radius:9px;background:var(--panel2);min-width:34px;text-align:center}.clock{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:900;color:var(--accent)}
+main{max-width:900px;margin:auto;padding:16px}.screen{display:none}.screen.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}.hero{padding:24px 18px;text-align:center}.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:4px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{color:var(--muted);font-size:.9rem;font-weight:700}input,select,textarea{width:100%;border:1px solid var(--line);background:#11151b;color:var(--white);border-radius:10px;padding:12px;min-height:46px}input[type=color]{padding:4px;height:48px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}.section-title{font-size:1.25rem;margin:20px 0 8px}.period-title{margin:20px 0 8px;color:var(--accent);font-weight:900;letter-spacing:.08em}.pacing-row{border:1px solid var(--line);border-radius:13px;margin:8px 0;overflow:hidden;background:var(--panel)}.pacing-row.current{border:2px solid var(--accent)}.pacing-row.done{opacity:.78}.row-head{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:12px;cursor:pointer}.number{width:36px;height:36px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-weight:900}.row-title{font-weight:850}.row-meta{font-size:.82rem;color:var(--muted)}.row-detail{padding:14px;border-top:1px solid var(--line)}.big-theme{font-size:clamp(1.65rem,6vw,2.5rem);line-height:1.12;font-weight:950;text-align:center;padding:16px 4px;color:#fff}.category-desc{font-size:.92rem;color:#c2cad4;background:#12161c;border-radius:10px;padding:12px;margin:10px 0}.timer{font-size:clamp(3rem,13vw,5rem);font-weight:950;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:8px 0}.timer-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vote{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.team-button{min-height:60px;font-size:1.05rem}.team-a{border:2px solid var(--red)}.team-b{border:2px solid var(--blue)}.team-a.selected{background:var(--red)}.team-b.selected{background:var(--blue)}.subpass{display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}.pill{font-size:.75rem;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);padding:12px;border-radius:12px}.stat strong{display:block;font-size:1.5rem}.notice{background:#30291b;border:1px solid #6d5526;padding:12px;border-radius:12px;margin:10px 0}.hidden{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button{flex:1}.stars-grid{display:grid;gap:12px}.archive-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.subtle{font-size:.82rem;color:var(--muted)}.big-score{font-size:2rem;font-weight:950}.full-screen-button{position:fixed;bottom:12px;right:12px;z-index:4;border-radius:50%;width:52px;height:52px;padding:0;box-shadow:0 4px 22px #0009}
+@media(min-width:700px){main{padding:24px}.match-layout{display:grid;grid-template-columns:1fr 290px;gap:16px}.match-side{position:sticky;top:82px;align-self:start}.row-head{grid-template-columns:48px 1fr auto}.grid.three{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){main{padding:10px}.panel{padding:13px}.app-header{padding:8px 10px}.scorebar{font-size:1rem}.clock{font-size:1.1rem}.row-head{grid-template-columns:36px 1fr auto;padding:10px}.grid{gap:8px}}
+</style>
+</head>
+<body>
+<header class="app-header">
+ <div class="brand">ARBITRE</div>
+ <div id="headerScore" class="scorebar hidden"><span id="headA">A</span><span id="scoreA" class="score">0</span><span>—</span><span id="scoreB" class="score">0</span><span id="headB">B</span><span id="headClock" class="clock">--:--</span></div>
+ <button class="small ghost" id="homeBtn">Accueil</button>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="panel hero"><div class="muted">GESTION DE MATCH</div><h1>Arbitre</h1><p class="muted">Le match, le pacing et l'arbitrage au même endroit.</p>
+ <div class="toolbar"><button class="primary" id="newMatch">Nouveau match</button><button id="openArchive">Archives</button></div></div>
+ <div class="panel"><strong>Application installable</strong><p class="muted">Après publication sur GitHub Pages et le premier chargement, tu pourras l'ajouter à l'écran d'accueil de ton téléphone ou de ta tablette.</p></div>
+</section>
+
+<section id="setup" class="screen">
+ <h2>Configuration du match</h2>
+ <div class="panel">
+  <div class="grid">
+   <div class="field"><label>Équipe A</label><input id="teamA" value="Équipe A"></div>
+   <div class="field"><label>Couleur A</label><input id="colorA" type="color" value="#b94b50"></div>
+   <div class="field"><label>Équipe B</label><input id="teamB" value="Équipe B"></div>
+   <div class="field"><label>Couleur B</label><input id="colorB" type="color" value="#477fbd"></div>
+  </div>
+  <div class="grid">
+   <div class="field"><label>Durée totale du match (minutes)</label><input id="totalMinutes" type="number" min="40" max="180" value="90"></div>
+   <div class="field"><label>Nombre d'improvisations</label><select id="improCount"><option>7</option><option selected>12</option><option>14</option></select></div>
+  </div>
+  <div class="field"><label>Nature de la première improvisation régulière</label><select id="firstNature"><option value="Comparée">Comparée</option><option value="Mixte">Mixte</option></select></div>
+  <div class="field"><label>Forme de la fusillade d'ouverture</label><select id="openingFusillade"><option value="Groupée">Groupée</option><option value="Mixte">Mixte — 6 duos</option><option value="Solo">Solo — 6 passages</option></select></div>
+  <div class="notice">La première carte du match sera toujours une fusillade. Les improvisations régulières suivent ensuite le pacing généré.</div>
+  <button class="primary" id="generatePacing">Générer le pacing</button>
+ </div>
+</section>
+
+<section id="match" class="screen">
+ <div class="match-layout">
+  <div>
+   <div class="panel">
+    <div class="row"><div><div class="subtle">DURÉE PLANIFIÉE</div><strong id="plannedDuration">—</strong></div><div><div class="subtle">HEURE DE FIN ESTIMÉE</div><strong id="estimatedEnd">—</strong></div></div>
+    <div class="toolbar"><button id="flipBtn">Lancer de puck</button><button id="intermissionBtn" class="ghost">Pause 10 min</button><button id="finishMatch" class="danger">Fin du match</button></div>
+    <div id="flipPanel" class="notice hidden"><strong>Vainqueur du lancer de puck</strong><div class="vote"><button class="team-button team-a" id="flipA">A</button><button class="team-button team-b" id="flipB">B</button></div><div class="subtle">Sélectionne simplement A ou B. L'alternance sera appliquée automatiquement.</div></div>
+   </div>
+   <div id="pacingList"></div>
+  </div>
+  <aside class="match-side">
+   <div class="panel">
+    <div class="stats"><div class="stat"><span id="sideA">A</span><strong id="sideScoreA">0</strong></div><div class="stat"><span id="sideB">B</span><strong id="sideScoreB">0</strong></div></div>
+    <div class="subtle" style="margin-top:12px">Chronomètre de la carte ouverte</div><div id="sideClock" class="timer">--:--</div>
+    <div class="toolbar"><button id="fullscreen">Plein écran</button></div>
+   </div>
+   <div class="panel"><strong>État du match</strong><p id="matchStatus" class="muted">En préparation</p><div class="subtle">Les votes et pénalités restent modifiables.</div></div>
+  </aside>
+ </div>
+</section>
+
+<section id="intermission" class="screen">
+ <div class="panel hero"><h2>Entracte</h2><div id="breakClock" class="timer">10:00</div><div class="toolbar"><button id="breakStart" class="primary">Démarrer</button><button id="breakPause">Pause</button><button id="breakEnd">Terminer l'entracte</button></div><p class="muted">Un nouveau lancer de puck sera effectué au début de la deuxième période.</p></div>
+</section>
+
+<section id="end" class="screen">
+ <h2>Fin du match</h2>
+ <div class="panel">
+  <div class="big-score" id="finalScore">—</div><h3 id="winnerText"></h3>
+  <h3>Les trois étoiles</h3>
+  <div class="stars-grid">
+   <div class="field"><label>Étoile de A → joueur de B</label><input id="starA" placeholder="Nom du joueur"></div>
+   <div class="field"><label>Étoile de B → joueur de A</label><input id="starB" placeholder="Nom du joueur"></div>
+   <div class="field"><label>Étoile de l'arbitre → joueur de son choix</label><div class="grid"><input id="starRef" placeholder="Nom du joueur"><select id="starRefTeam"><option value="A">A</option><option value="B">B</option></select></div></div>
+  </div>
+  <div class="toolbar"><button class="primary" id="downloadReport">Télécharger le rapport TXT</button><button id="saveArchive">Enregistrer dans les archives</button></div>
+  <button class="ghost" id="backHome">Retour à l'accueil</button>
+ </div>
+</section>
+
+<section id="archive" class="screen">
+ <h2>Archives des matchs</h2>
+ <div class="panel"><div class="field"><label>Rechercher par équipe ou date</label><input id="archiveSearch" placeholder="Nom d'équipe ou AAAA-MM-JJ"></div><div id="archiveList"></div></div>
+</section>
+</main>
+<button class="full-screen-button" id="quickFull" aria-label="Plein écran">⛶</button>
+<script src="./app.js"></script>
+</body></html>
