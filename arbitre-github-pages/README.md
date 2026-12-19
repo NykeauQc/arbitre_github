@@ -1,12 +1,15 @@
 # Arbitre — gestion de match d'improvisation
 
-## Application publiée
+## URL de publication
 
-L'application est publiée automatiquement sur GitHub Pages à l'adresse :
+L'application sera disponible sur GitHub Pages à l'adresse :
 <https://nykeauqc.github.io/arbitre_github/>.
 
-Chaque changement poussé sur la branche `main` déclenche le déploiement. Le
-workflow peut aussi être lancé manuellement depuis l'onglet **Actions** du dépôt.
+Après activation de Pages, chaque changement poussé sur la branche `main`
+déclenche le déploiement. Le workflow peut aussi être lancé manuellement depuis
+l'onglet **Actions** du dépôt. Si l'activation automatique échoue, configurez
+**Settings → Pages → Build and deployment → Source → GitHub Actions** dans le
+dépôt, puis relancez le workflow.
 
 ## Installation sur un téléphone ou une tablette
 
